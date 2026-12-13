@@ -1,0 +1,43 @@
+# The same config runs in CI (.github/workflows/ci.yml): a commit that passes locally passes there.
+# Install once: `uv tool install pre-commit && pre-commit install`. Run all: `pre-commit run --all-files`.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+        args: [--unsafe] # mkdocs.yml uses !!python/name tags
+      - id: check-json
+        exclude: ^tsconfig\.json$ # JSON with comments is allowed there
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: detect-private-key
+
+  - repo: local
+    hooks:
+      - id: biome
+        name: biome check (lint + format)
+        entry: pnpm biome check --write --no-errors-on-unmatched
+        language: system
+        types_or: [ts, tsx, javascript, json]
+      - id: typecheck
+        name: tsc --noEmit
+        entry: pnpm typecheck
+        language: system
+        pass_filenames: false
+        types_or: [ts, tsx]
+      - id: pnpm-lockfile
+        name: pnpm lockfile in sync
+        entry: pnpm install --frozen-lockfile --lockfile-only
+        language: system
+        pass_filenames: false
+        files: ^(package\.json|pnpm-lock\.yaml)$
+      - id: vitest
+        name: vitest
+        entry: pnpm test
+        language: system
+        pass_filenames: false
+        types_or: [ts, tsx]

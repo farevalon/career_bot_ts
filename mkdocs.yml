@@ -1,0 +1,57 @@
+site_name: Career Consultant Bot
+site_description: Career advice grounded in WEF reports and live job-market data (Next.js + Supabase).
+site_url: https://farevalon.github.io/career_bot_ts/
+repo_url: https://github.com/farevalon/career_bot_ts
+edit_uri: blob/main/docs/
+
+theme:
+  name: readthedocs
+  highlightjs: true
+  hljs_languages:
+    - typescript
+    - yaml
+    - bash
+    - sql
+  navigation_depth: 3
+  collapse_navigation: false
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      use_pygments: false
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.snippets:
+      check_paths: true
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js
+  - js/mermaid-init.js
+
+nav:
+  - Overview: index.md
+  - User guide: user-guide.md
+  - Setup: setup.md
+  - Architecture: architecture.md
+  - Development: development.md
+  - API reference: api/README.md
+  - Requirements map: requirements.md
+  - Changelog: changelog.md
+
+# API pages are generated per module by TypeDoc and linked from api/README.md, not listed in nav.
+not_in_nav: |
+  /api/**
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn

@@ -1,13 +1,37 @@
-# Python-generated files
-__pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+# Dependencies and build output
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
 
-# Virtual environments
-.venv
+# Docs build: MkDocs site and generated TypeDoc pages
+site/
+docs/api/
+
+# Secrets and local env (only .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# Local Supabase CLI state
+supabase/.branches/
+supabase/.temp/
+
+# Playwright
+test-results/
+playwright-report/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Leftovers from the Python scaffold
+.venv/
+__pycache__/
 
 # Python reference app (separate repo, contains .env and CV sessions)
 .temp/

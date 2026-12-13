@@ -1,0 +1,5 @@
+# Keep LF everywhere (Biome and the hooks expect it; avoids CRLF churn on Windows).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
