@@ -8,3 +8,6 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Python reference app (separate repo, contains .env and CV sessions)
+.temp/
