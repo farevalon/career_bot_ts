@@ -27,6 +27,10 @@ export PATH="/d/.fnm/node-versions/v24.24.0/installation:$PATH"
 `fnm exec` cannot spawn `pnpm` on Windows; use the PATH export instead. TypeScript is pinned to `~6.0` because
 TypeDoc does not support TypeScript 7.
 
+Next.js 16 differs from older versions; its own docs ship with the package in `node_modules/next/dist/docs/`
+(start at `index.md`). Check them before using Next APIs. `next.config.ts` sets `agentRules: false` so that
+`next dev` does not write an `AGENTS.md` into the repo.
+
 ## Commands
 
 ```sh
@@ -60,6 +64,14 @@ pre-commit run --all-files            # the exact checks CI runs
 - Prompts will live in `prompts/*.md` (copied from `.temp/prompts`), with `---HUMAN---` splitting system and
   human parts.
 - Each PR adds a `CHANGELOG.md` section with the OpenRouter usage line and its source.
+- **Commit messages and PR titles use Conventional Commits** (`feat(auth): add login page`, `fix: …`,
+  `docs: …`; allowed types are listed in `.pre-commit-config.yaml`). The commit-msg hook rejects other formats;
+  write the commit body and the `Co-Authored-By` trailer as usual. This replaces the plain imperative style of the
+  first commits.
+- **REUSE:** `REUSE.toml` licenses every file as MIT. A file under another license (e.g. vendored code) needs its
+  own annotation and its text in `LICENSES/`; the `reuse` hook fails otherwise.
+- README badges must stay true: update `CITATION.cff` (version, date) on releases, and change the repostatus badge
+  from WIP to active when the app is deployed.
 
 ## Reading the Python reference
 

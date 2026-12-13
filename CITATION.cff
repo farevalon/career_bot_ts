@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "Career Consultant Bot (TypeScript)"
+abstract: >-
+  Career advice grounded in World Economic Forum reports and live job-market data:
+  CV profile extraction, advanced RAG, chained LLM assessments and a tool-calling chat,
+  built with Next.js, LangChain.js and Supabase.
+type: software
+authors:
+  - given-names: Fernando
+    family-names: Arevalo
+license: MIT
+repository-code: "https://github.com/farevalon/career_bot_ts"
+url: "https://farevalon.github.io/career_bot_ts/"
+version: 0.1.0
+date-released: "2026-12-13"
+keywords:
+  - career guidance
+  - retrieval-augmented generation
+  - large language models
+  - job market
+  - Next.js

@@ -1,5 +1,17 @@
 # Career Consultant Bot (TypeScript)
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![REUSE status](https://api.reuse.software/badge/github.com/farevalon/career_bot_ts)](https://api.reuse.software/info/github.com/farevalon/career_bot_ts)
+[![Project status: WIP](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
+[![CI](https://github.com/farevalon/career_bot_ts/actions/workflows/ci.yml/badge.svg)](https://github.com/farevalon/career_bot_ts/actions/workflows/ci.yml)
+[![Docs](https://github.com/farevalon/career_bot_ts/actions/workflows/pages.yml/badge.svg)](https://farevalon.github.io/career_bot_ts/)
+[![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![pnpm](https://img.shields.io/badge/pnpm-12-F69220?logo=pnpm&logoColor=white)](https://pnpm.io/)
+[![Biome](https://img.shields.io/badge/lint%20%26%20format-Biome-60A5FA?logo=biome&logoColor=white)](https://biomejs.dev/)
+[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org)
+[![Citation](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff)
+
 Career advice grounded in **World Economic Forum** reports and **live job-market data** (LinkedIn, StepStone,
 Bundesagentur für Arbeit Jobbörse). A TypeScript/React port of the
 [Python/Streamlit career bot](https://github.com/farevalon/career_bot), built for a public, invite-only deployment

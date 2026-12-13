@@ -18,6 +18,10 @@ Coding-assistant (Claude Code) tokens are not included.
 - CI (`lint`, `test` on Ubuntu and Windows, `build`, `docs`) running the same pre-commit config.
 - Documentation site: MkDocs with the Read the Docs theme, TypeDoc API reference, GitHub Pages workflow.
 - `README.md`, `CONTRIBUTING.md`, MIT `LICENSE`, `.env.example`, pull request template.
+- README badges: license, REUSE, project status, CI, docs, Node.js, pnpm, Biome, pre-commit, Conventional Commits,
+  citation.
+- REUSE compliance (`REUSE.toml`, `LICENSES/MIT.txt`), `CITATION.cff`, and pre-commit hooks for both.
+- Conventional Commits for commit messages and PR titles, checked by a commit-msg hook.
 
 #### Removed
 

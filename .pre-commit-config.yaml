@@ -1,6 +1,27 @@
 # The same config runs in CI (.github/workflows/ci.yml): a commit that passes locally passes there.
 # Install once: `uv tool install pre-commit && pre-commit install`. Run all: `pre-commit run --all-files`.
+# `pre-commit install` sets up both hook types below; commit messages are checked in the commit-msg stage.
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit, manual]
+
 repos:
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args: [--strict, feat, fix, docs, refactor, test, build, ci, chore, perf, style, revert]
+
+  - repo: https://github.com/fsfe/reuse-tool
+    rev: v6.3.0
+    hooks:
+      - id: reuse # full-repo lint, the same check the REUSE badge reports
+
+  - repo: https://github.com/citation-file-format/cffconvert
+    rev: b6045d78aac9e02b039703b030588d54d53262ac # main; release 2.0.0 has no pre-commit hook yet
+    hooks:
+      - id: validate-cff
+
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
